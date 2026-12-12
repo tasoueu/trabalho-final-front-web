@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#13233d">
+<title>Rotheiriza — descubra Teresina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><button class="brand" onclick="goHome()" aria-label="Rotheiriza início"><span class="brand-icon">R<span>.</span></span><span class="brand-name"><b>Rotheiriza</b></span></button><div class="head-right"><button id="trocar" onclick="perfil('entrada')">Trocar perfil</button><div class="city"><i>⌖</i> Teresina, PI</div></div></header>
+<div id="entrada"><h1>Como você quer entrar?</h1><button onclick="perfil('cliente')">Sou cliente: quero descobrir lugares</button><button onclick="perfil('lojista')">Sou lojista: quero divulgar minha loja</button></div>
+<div id="biz" class="hide"><div class="bar">Área do lojista<button id="menu" aria-label="Abrir menu" hidden>☰</button></div><nav id="nav" hidden><button data-t="painel">Minha loja</button><button data-t="stats">Desempenho da loja</button><button data-t="ponto">Ponto no mapa</button><button data-t="empresa">Dados e fotos</button><button data-t="anuncio">Anúncio pago (opcional)</button><button data-t="cliente">Aplicativo do cliente</button><button data-t="inicio">Sair</button></nav><div class="app" id="app"></div></div>
+<main id="cliente" class="hide"><div class="abas"><button onclick="goHome()">Lugares</button><button onclick="verFeed()">Feed</button><button onclick="verConta()">Minha conta</button></div><section id="social" class="screen soc"></section>
+<section id="home" class="screen active">
+ <div class="hero"><div><p class="eyebrow">SUA CIDADE, SEU PRÓXIMO ROLÊ</p><h1>Tem tanta coisa<br>boa <em>por aqui.</em></h1><p class="intro">Descubra lugares, sabores e experiências que fazem Teresina ser única. Do passeio de domingo ao cantinho que só os teresinenses conhecem.</p><form class="search" id="search"><span>⌕</span><input id="query" placeholder="O que você quer encontrar hoje?"><button>Buscar</button></form><div class="trending">Em alta: <button onclick="openCategory('comer')">comida regional</button><button onclick="openCategory('turismo')">turismo & cultura</button><button onclick="openCategory('lazer')">ao ar livre</button></div></div><div class="hero-visual" role="img" aria-label="Vista noturna da Ponte Estaiada Mestre João Isidoro França, em Teresina"><div class="floating"><b>Feito daqui.</b><small>Descoberto por você.</small></div><div class="seal">TERESINA<br>É NOSSA</div></div></div>
+ <div class="section-title"><div><p class="eyebrow">POR ONDE COMEÇAR?</p><h2>O que você procura?</h2></div><button type="button" class="link" onclick="openCategory('todos')" style="background:none;border:0;cursor:pointer;font:inherit">Ver tudo →</button></div>
+ <div class="category-grid">
+  <button class="category" onclick="openCategory('comer')"><span class="cat-icon c1">♨</span><b>Comer & beber</b></button>
+  <button class="category" onclick="openCategory('lazer')"><span class="cat-icon c2">☀</span><b>Lazer</b></button>
+  <button class="category" onclick="openCategory('turismo')"><span class="cat-icon c4">⌖</span><b>Turismo & cultura</b></button>
+  <button class="category" onclick="openCategory('compras')"><span class="cat-icon c5">✿</span><b>Comprinhas</b></button>
+  <button class="category" onclick="openCategory('eventos')"><span class="cat-icon c1">✦</span><b>Eventos</b></button>
+  <button class="category" onclick="openCategory('casas')"><span class="cat-icon c2">♫</span><b>Casas de eventos</b></button>
+  <button class="category" onclick="openCategory('todos')"><span class="cat-icon c3">✳</span><b>Todos os lugares</b></button>
+ </div>
+ 
+ <section class="sponsored-section" aria-label="Recomendação de restaurantes">
+  <div class="sponsored-head">
+   <div><p class="eyebrow">DESTAQUE COMERCIAL • ESPAÇO DE DIVULGAÇÃO</p><h2>Recomendação de restaurantes</h2></div>
+   <span class="sponsored-badge">✦ Promovido • Propaganda paga</span>
+  </div>
+  <div class="sponsored-grid" id="sponsoredGrid"></div>
+  <p class="promo-note">* Espaço reservado para estabelecimentos que desejam impulsionar sua visibilidade na página inicial do Rotheiriza mediante divulgação paga.</p>
+ </section>
+
+</section>
+<section id="category" class="screen">
+ <button class="back" onclick="goHome()">← VOLTAR AO INÍCIO</button>
+ <div class="category-head"><p class="eyebrow" id="catEyebrow">EXPLORE TERESINA</p><h1 id="catTitle">Turismo em Teresina</h1><p id="catDescription"></p></div>
+ <div class="map-wrap"><div class="map-top"><b>⌖ Lugares em Teresina</b><span>MAPA ILUSTRATIVO • PONTOS APROXIMADOS</span></div><div class="map" id="map"><span class="river-label">RIO POTI</span><span class="road r1"></span><span class="road r2"></span><span class="road r3"></span></div><div class="map-legend"><span>● Toque nos marcadores para ver o local</span><span>Mapa demonstrativo</span></div></div>
+ <div id="agenda"></div><p class="content-label">EXPLORE POR TIPO</p><div class="subcats" id="subcats"></div>
+ <div class="section-title"><div><p class="eyebrow">SELEÇÃO ROTHEIRIZA</p><h2 id="listTitle">Lugares para descobrir</h2></div><span class="link">Teresina, PI</span></div>
+ <div class="place-list" id="placeList"></div><p class="disclaimer">As posições dos marcadores são ilustrativas, não representam navegação GPS. Consulte os links para conferir a localização. Horários e funcionamento podem mudar; confirme antes da visita.</p>
+</section>
+</main>
+<footer id="rodape" class="hide"><b>Rotheiriza</b><span>A cidade tem muito mais para descobrir. ♥</span><span>Projeto acadêmico • Teresina, Piauí</span></footer>
+<nav class="mobilebar"><button onclick="goHome()">⌂<small>Início</small></button><button onclick="openCategory('todos')">⌕<small>Explorar</small></button><button onclick="openCategory('eventos')">✦<small>Eventos</small></button><button onclick="openCategory('comer')">♡<small>Sabores</small></button></nav>
+<script src="script.js"></script>
+<div id="aviso" role="alert"></div></body></html>
